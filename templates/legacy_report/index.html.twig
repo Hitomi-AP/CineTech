@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rapport Legacy — CinéTech{% endblock %}
+
+{% block body %}
+<h1>Rapport Legacy CinéTech</h1>
+
+{% if search is defined %}
+<h2>Recherche</h2>
+<p>{{ search }}</p>
+{% endif %}
+
+{% if report is defined %}
+<h2>Notes moyennes</h2>
+<ul>
+    {% for item in report %}
+    <li>{{ item.label }} — Moyenne : {{ item.average }}/5</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% if prices is defined %}
+<h2>Simulation Tarifs (base 12 €)</h2>
+<ul>
+    {% for label, price in prices %}
+    <li>{{ label }} : {{ price }} €</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
