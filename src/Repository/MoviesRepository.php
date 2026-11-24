@@ -15,7 +15,7 @@ class MoviesRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Movies::class);
     }
-    public function findAllWithCategory()
+    public function findAllWithCategory(): array
     {
         return $this->createQueryBuilder('m')
             ->innerJoin('m.categories', 'c')
@@ -24,6 +24,7 @@ class MoviesRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
 
     //    /**
     //     * @return Movies[] Returns an array of Movies objects

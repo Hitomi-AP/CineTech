@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\MovieRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: MovieRepository::class)]
 class Movie
@@ -15,25 +16,34 @@ class Movie
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le nom du film est obligatoire.')]
     private ?string $Titre = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $Synopsis = null;
 
     #[ORM\Column]
-    private ?int $Durée = null;
+    #[Assert\Positive(message: 'Le fil doit avoir une Duree supérieur à 0')]
+    private ?int $Duree = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Assert\NotBlank(message: 'Le film doit avoir une date de sortie')]
     private ?\DateTime $Date_de_sortie = null;
 
     #[ORM\Column(type: Types::SMALLFLOAT, nullable: true)]
+    #[Assert\Range(min: 1, max: 5, notInRangeMessage: 'La note doit être entre {{ min }} et {{ max }} sur {{max}}.')]
+
     private ?float $Note_presse = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\Url]
     private ?string $Affiche = null;
 
     #[ORM\Column(length: 255)]
     private ?string $slug = null;
+
+    #[ORM\ManyToOne(inversedBy: 'movie')]
+    private ?Category $category = null;
 
     public function getId(): ?int
     {
@@ -64,14 +74,14 @@ class Movie
         return $this;
     }
 
-    public function getDurée(): ?int
+    public function getDuree(): ?int
     {
-        return $this->Durée;
+        return $this->Duree;
     }
 
-    public function setDurée(int $Durée): static
+    public function setDuree(int $Duree): static
     {
-        $this->Durée = $Durée;
+        $this->Duree = $Duree;
 
         return $this;
     }
@@ -120,6 +130,18 @@ class Movie
     public function setSlug(string $slug): static
     {
         $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getCategory(): ?Category
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?Category $category): static
+    {
+        $this->category = $category;
 
         return $this;
     }

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>{{ categorie.nom }}</h1>
+
+{% for movie in categorie.movies %}
+<div>
+    <h2>{{ movie.name }}</h2>
+</div>
+{% else %}
+<p>Aucun film dans cette catégorie.</p>
+{% endfor %}
+{% endblock %}

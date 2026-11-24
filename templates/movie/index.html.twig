@@ -16,7 +16,14 @@
         padding: 2px 6px;
     }
 </style>
-
+{% for label, messages in app.flashes %}
+{% for message in messages %}
+<div
+    class="p-4 mb-4 rounded {{ label == 'warning' ? 'bg-amber-100 text-amber900' : 'bg-emerald-100 text-emerald-900' }}">
+    {{ message }}
+</div>
+{% endfor %}
+{% endfor %}
 <div class="example-wrapper">
     <h1>Hello {{ controller_name }}! ✅</h1>
 
@@ -51,12 +58,17 @@
                     <div class="card-body m-4">
 
                         <h5 class="card-title">
-                            {{ movie.name|upper }}
+                            {{ movie.titre|upper }}
                         </h5>
 
                         <h6 class="card-subtitle mb-3 text-muted">
-                            {{ movie.categories.nom }}
+                            {{ movie.category.nom }}
                         </h6>
+                        <div>
+                            <button class="bg-purple-500 rounded-md text-white"><a
+                                    href=" {{ path('app_show_categorie', {id: movie.category.id}) }}">Voir les films
+                                    du même catégories</a></button>
+                        </div>
                         <div>
                             <button class="bg-red-500 rounded-md text-white"><a
                                     href=" {{ path('app_movie_show', {id: movie.id}) }}">Voir le

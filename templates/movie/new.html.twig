@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h1>Ajouter un produit</h1>
+{# novalidate désactive la validation HTML5 pour tester le Validator serveur #}
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+{{ form_row(form.Titre) }}
+{{ form_row(form.Synopsis) }}
+{{ form_row(form.Duree) }}
+{{ form_row(form.Date_de_sortie) }}
+{{ form_row(form.Note_presse) }}
+{{ form_row(form.Affiche) }}
+{{ form_row(form.slug) }}
+{{ form_row(form.category) }}
+<button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
+    Enregistrer
+</button>
+{{ form_end(form) }}
+{% endblock %}

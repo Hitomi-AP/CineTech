@@ -24,9 +24,16 @@ class Category
     #[ORM\OneToMany(targetEntity: Movies::class, mappedBy: 'categories')]
     private Collection $movies;
 
+    /**
+     * @var Collection<int, Movie>
+     */
+    #[ORM\OneToMany(targetEntity: Movie::class, mappedBy: 'category')]
+    private Collection $movie;
+
     public function __construct()
     {
         $this->movies = new ArrayCollection();
+        $this->movie = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -74,5 +81,13 @@ class Category
         }
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Movie>
+     */
+    public function getMovie(): Collection
+    {
+        return $this->movie;
     }
 }

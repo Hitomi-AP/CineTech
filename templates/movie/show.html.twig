@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ movie.name }} - Catalogue{% endblock %}
+{% block title %}{{ movie.titre }} - Catalogue{% endblock %}
 
 {% block body %}
 
@@ -9,17 +9,25 @@
     <a href="{{ path('app_movie_index') }}" class="inline-block mb-8 text-blue-600 hover:text-blue-800">
         ← Retour au catalogue
     </a>
+    <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}"
+        onsubmit="return confirm('Supprimer définitivement ce produit ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~
+movie.id) }}">
+        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">
+            Supprimer le film
+        </button>
+    </form>
 
     <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
 
         <div class="bg-gray-900 text-white p-8">
 
             <span class="text-sm uppercase tracking-widest text-gray-400">
-                {{ movie.categories.nom}}
+                {{ movie.category.nom}}
             </span>
 
             <h1 class="text-4xl font-bold mt-3">
-                {{ movie.name}}
+                {{ movie.titre}}
             </h1>
 
 
