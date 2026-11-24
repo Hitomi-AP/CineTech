@@ -28,7 +28,7 @@ final class LegacyBoxOfficeService
     {
         $price = $basePrice;
 
-        if ($age < 18 || $age > 65) {
+        if ($age < 18 || $age >= 65) {
             $price *= 0.75;
             if ($isMember) {
                 $price *= 0.80;

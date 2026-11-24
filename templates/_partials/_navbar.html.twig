@@ -4,4 +4,6 @@
     <a href="{{path('app_film_new')}}">Ajouter un film </a>
     <a href="{{path('app_category_index')}}">Gérer les
         catégories</a>
+    <a
+        href="{% if app.user %}{{ logout_path()}}">Déconnexion{%else%}{{path('app_register')}}">Connexion/inscription{%endif%}</a>
 </header>
