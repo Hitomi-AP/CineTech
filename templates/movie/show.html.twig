@@ -9,6 +9,7 @@
     <a href="{{ path('app_movie_index') }}" class="inline-block mb-8 text-blue-600 hover:text-blue-800">
         ← Retour au catalogue
     </a>
+    {% if is_granted('ROLE_ADMIN') %}
     <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}"
         onsubmit="return confirm('Supprimer définitivement ce produit ?');">
         <input type="hidden" name="_token" value="{{ csrf_token('delete' ~
@@ -17,7 +18,19 @@ movie.id) }}">
             Supprimer le film
         </button>
     </form>
-
+    {%endif%}
+    {% if is_granted('ROLE_USER') %}
+    <p>Utilisateur autorisé</p>
+    {{ form_start(form, {'method': 'POST'}) }}
+    {{ form_row(form.rating) }}
+    {{ form_row(form.comment) }}
+    <button type="submit" name="submit_review" value="1">
+        Publier
+    </button>
+    {{ form_end(form) }}
+    {% else %}
+    <p>Tu dois être connecté pour publier un avis.</p>
+    {% endif %}
     <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
 
         <div class="bg-gray-900 text-white p-8">

@@ -4,6 +4,8 @@ namespace App\Controller;
 
 use App\Entity\Category;
 use App\Repository\MovieRepository;
+use App\Form\ReviewType;
+use App\Entity\Review;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -13,6 +15,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Movie;
 use App\Form\ProductType;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
 
 final class MovieController extends AbstractController
 {
@@ -32,10 +36,24 @@ final class MovieController extends AbstractController
             'MOVIES' => $Movie
         ]);
     }
-    #[Route('/catalogue/{id}', name: 'app_movie_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function movie_show(Movie $movie): Response
+    #[Route('/catalogue/{id}', name: 'app_movie_show', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function movie_show(Movie $movie, Request $request, EntityManagerInterface $entityManager): Response
     {
-        return $this->render('movie/show.html.twig', ['movie' => $movie]);
+        $review = new Review();
+
+        $form = $this->createForm(ReviewType::class, $review);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $review->setUserId($this->getUser())
+                ->setCreatedAt(new \DateTimeImmutable())
+                ->setMovieId($movie);
+            $entityManager->persist($review);
+            $entityManager->flush();
+        }
+
+
+        return $this->render('movie/show.html.twig', ['movie' => $movie, 'form' => $form->createView()]);
     }
     #[Route('/api/catalogue', name: 'api_movie_list', methods: ['GET'])]
     public function api_list(): JsonResponse
@@ -52,6 +70,7 @@ final class MovieController extends AbstractController
         return $this->render('movie/categorie.html.twig', ["categorie" => $category]);
     }
     #[Route('/catalogue/nouveau', name: 'app_film_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $film = new Movie();
@@ -68,6 +87,7 @@ final class MovieController extends AbstractController
         return $this->render('movie/new.html.twig', ['form' => $form]);
     }
     #[Route('/catalogue/{id}/supprimer', name: 'app_movie_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(
         Request $request,
         EntityManagerInterface $em,

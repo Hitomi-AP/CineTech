@@ -1,9 +1,13 @@
 <header>
     <a href="{{path('app_home')}}">Home</a>
-    <a href="{{path('app_movie_index')}}">Movie Index</a>
+    <a href="{{path('app_movie_index')}}">Movie_Index</a>
+    {% if is_granted('ROLE_ADMIN') %}
     <a href="{{path('app_film_new')}}">Ajouter un film </a>
-    <a href="{{path('app_category_index')}}">Gérer les
-        catégories</a>
-    <a
-        href="{% if app.user %}{{ logout_path()}}">Déconnexion{%else%}{{path('app_register')}}">Connexion/inscription{%endif%}</a>
+    <a href="{{path('app_category_index')}}">Gérer les catégories</a>
+    {%endif%}
+    {% if app.user %}
+    <a href="{{ logout_path() }}">Déconnexion</a>
+    {% else %}
+    <a href="{{ path('app_register') }}">Connexion / inscription</a>
+    {% endif %}
 </header>
