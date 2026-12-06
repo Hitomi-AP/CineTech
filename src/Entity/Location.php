@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\LocationRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: LocationRepository::class)]
 class Location
@@ -100,5 +101,25 @@ class Location
         $this->returnedAt = $returnedAt;
 
         return $this;
+    }
+    #[Assert\Callback]
+    public function validateAndComputePrice(ExecutionContextInterface $context): void
+    {
+        if ($this->rentedAt === null || $this->returnedAt === null) {
+            return;
+        }
+
+        if ($this->returnedAt <= $this->rentedAt) {
+            $context->buildViolation('Le retour ne peut pas précéder la location.')
+                ->atPath('returnedAt')
+                ->addViolation();
+
+            return;
+        }
+
+        if ($this->id === null) {
+            $days = $this->rentedAt->diff($this->returnedAt)->days;
+            $this->price = $days * 0.85;
+        }
     }
 }
