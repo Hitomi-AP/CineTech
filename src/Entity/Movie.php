@@ -53,9 +53,16 @@ class Movie
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'Movie_id')]
     private Collection $reviews;
 
+    /**
+     * @var Collection<int, Location>
+     */
+    #[ORM\OneToMany(targetEntity: Location::class, mappedBy: 'Movie')]
+    private Collection $locations;
+
     public function __construct()
     {
         $this->reviews = new ArrayCollection();
+        $this->locations = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -183,6 +190,36 @@ class Movie
             // set the owning side to null (unless already changed)
             if ($review->getMovieId() === $this) {
                 $review->setMovieId(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Location>
+     */
+    public function getLocations(): Collection
+    {
+        return $this->locations;
+    }
+
+    public function addLocation(Location $location): static
+    {
+        if (!$this->locations->contains($location)) {
+            $this->locations->add($location);
+            $location->setMovie($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLocation(Location $location): static
+    {
+        if ($this->locations->removeElement($location)) {
+            // set the owning side to null (unless already changed)
+            if ($location->getMovie() === $this) {
+                $location->setMovie(null);
             }
         }
 
